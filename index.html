@@ -870,6 +870,294 @@
     text-align: left;
   }
 
+  /* Control device dropdown bar */
+  .device-wrap {
+    position: relative;
+  }
+  .device-btn {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 13px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.048) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 110ms var(--ease), border-color 110ms var(--ease), transform 95ms var(--ease);
+  }
+  .device-btn:active { background: var(--surface-hi); transform: scale(0.985); }
+  .device-btn-ico {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .device-btn-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .device-btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .device-chev {
+    color: var(--muted);
+    transition: transform 160ms var(--ease);
+    flex-shrink: 0;
+  }
+  .device-wrap.open .device-chev { transform: rotate(180deg); color: var(--ink); }
+  .device-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 60;
+    padding: 6px;
+    border-radius: 16px;
+    background: rgba(22, 24, 29, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .device-opt {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    color: var(--ink);
+    transition: background 95ms var(--ease);
+  }
+  .device-opt:hover, .device-opt:active { background: rgba(255, 255, 255, 0.08); }
+  .device-opt.selected { background: rgba(255, 255, 255, 0.09); }
+  .device-opt-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.07);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .device-opt.selected .device-opt-ico {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .device-opt-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .device-opt-lbl { font-size: 12.5px; font-weight: 600; line-height: 1.15; }
+  .device-opt-sub {
+    font-size: 10px;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .device-opt-check { color: var(--ok); opacity: 0; }
+  .device-opt.selected .device-opt-check { opacity: 1; }
+
+  /* Android controller (Nothing Phone & Carlinkit) */
+  .android-hero {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.032) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .android-hero-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .android-hero-ico.playing {
+    background: rgba(52, 211, 153, 0.16);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: var(--ok);
+  }
+  .android-hero-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .android-hero-title {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .android-hero-sub {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .android-pwr-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .android-pwr-btns .pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+  }
+
+  .android-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+  }
+  .android-dock .dock-btn { height: 46px; }
+
+  .ctl-card {
+    padding: 10px 12px 11px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ctl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .ctl-head-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+  }
+  .ctl-val {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .ctl-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctl-step {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    flex-shrink: 0;
+    transition: transform 90ms var(--ease), background 90ms var(--ease);
+  }
+  .ctl-step:active, .ctl-step.pressed { transform: scale(0.92); background: var(--surface-hi); }
+  .ctl-pill {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: background 110ms var(--ease), color 110ms var(--ease), border-color 110ms var(--ease);
+  }
+  .ctl-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .ctl-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 50%), rgba(255, 255, 255, 0.14) var(--pct, 50%), rgba(255, 255, 255, 0.14) 100%);
+    outline: none;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .ctl-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    border: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+  .ctl-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    border: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+  .ctl-slider.bri {
+    background: linear-gradient(90deg, #fbbf24 0%, #fbbf24 var(--pct, 50%), rgba(255, 255, 255, 0.14) var(--pct, 50%), rgba(255, 255, 255, 0.14) 100%);
+  }
+
   /* Agent order section */
   .divider {
     height: 1px;
@@ -1004,8 +1292,8 @@
   <!-- Tabs -->
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" id="tabTv" role="tab" aria-selected="true">
-      <svg width="13" height="13" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
-      <span>TV</span>
+      <svg id="tabTvIcon" width="13" height="13" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+      <span id="tabTvLabel">TV</span>
     </button>
     <button class="tab-btn" id="tabAc" role="tab" aria-selected="false">
       <svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
@@ -1014,8 +1302,58 @@
     </button>
   </nav>
 
-  <!-- TV PANE -->
+  <!-- CONTROLLER PANE (Fire TV / Nothing Phone / Carlinkit) -->
   <section class="pane" id="tvPane">
+    <div class="device-wrap" id="deviceWrap">
+      <button class="device-btn" id="deviceBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="device-btn-ico">
+          <svg id="deviceBtnIcon" width="13" height="13" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        </span>
+        <span class="device-btn-label">Control</span>
+        <span class="earbuds-spacer"></span>
+        <span class="device-btn-pill">
+          <span class="earbuds-dot" id="deviceBtnDot"></span>
+          <span id="deviceBtnName">Fire TV 4K Max</span>
+        </span>
+        <svg class="device-chev" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="device-menu hidden" id="deviceMenu" role="listbox" aria-label="Control device">
+        <button class="device-opt" type="button" data-device="firetv">
+          <span class="device-opt-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          </span>
+          <span class="device-opt-main">
+            <span class="device-opt-lbl">Fire TV 4K Max</span>
+            <span class="device-opt-sub" id="devSub-firetv">TV · HDMI 1</span>
+          </span>
+          <span class="earbuds-dot" id="devDot-firetv"></span>
+          <svg class="device-opt-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+        <button class="device-opt" type="button" data-device="nothing">
+          <span class="device-opt-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </span>
+          <span class="device-opt-main">
+            <span class="device-opt-lbl">Nothing Phone</span>
+            <span class="device-opt-sub" id="devSub-nothing">3a Lite · 100.96.182.118</span>
+          </span>
+          <span class="earbuds-dot" id="devDot-nothing"></span>
+          <svg class="device-opt-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+        <button class="device-opt" type="button" data-device="carlink">
+          <span class="device-opt-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M5 12h14"/></svg>
+          </span>
+          <span class="device-opt-main">
+            <span class="device-opt-lbl">Carlinkit</span>
+            <span class="device-opt-sub" id="devSub-carlink">DSB-0230 · 100.110.244.2</span>
+          </span>
+          <span class="earbuds-dot" id="devDot-carlink"></span>
+          <svg class="device-opt-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="firetvControls" class="pane">
     <div class="ring-stage">
       <button class="pill corner-btn left" data-key="wake" aria-label="Wake Fire TV" title="Wake">
         <svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>
@@ -1097,6 +1435,115 @@
       <button class="sec-btn" data-action="soundbar_on">Soundbar</button>
       <button class="sec-btn" data-action="tvhome">TV Home</button>
     </div>
+    </div><!-- /firetvControls -->
+
+    <!-- ANDROID CONTROLS (Nothing Phone & Carlinkit) -->
+    <div id="androidControls" class="pane hidden">
+      <div class="android-hero">
+        <div class="android-hero-ico" id="andHeroIco">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="android-hero-meta">
+          <div class="android-hero-title" id="andHeroTitle">Nothing Phone</div>
+          <div class="android-hero-sub" id="andHeroSub">Connecting…</div>
+        </div>
+        <div class="android-pwr-btns">
+          <button class="pill" data-and-key="wake" aria-label="Wake screen" title="Wake">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>
+          </button>
+          <button class="pill" data-and-key="sleep" aria-label="Sleep screen" title="Sleep">
+            <svg width="13" height="13" viewBox="0 0 24 24" class="filled"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="android-dock">
+        <button class="dock-btn" data-and-key="prev" aria-label="Previous" title="Previous">
+          <svg width="16" height="16" viewBox="0 0 24 24" class="filled"><path d="M6 5h2.5v14H6zM18.5 5v14L9 12z"/></svg>
+        </button>
+        <button class="dock-btn" data-and-key="rewind" data-and-repeat="1" aria-label="Rewind" title="Rewind">
+          <svg width="17" height="17" viewBox="0 0 24 24" class="filled"><path d="M12 6v12L3 12zm9 0v12l-9-6z"/></svg>
+        </button>
+        <button class="dock-btn play" data-and-key="play" aria-label="Play / Pause" title="Play / Pause">
+          <svg width="17" height="17" viewBox="0 0 24 24" class="filled"><path d="M4 6l8.5 6L4 18V6zm10 0h2.6v12H14V6zm4.4 0H21v12h-2.6V6z"/></svg>
+        </button>
+        <button class="dock-btn" data-and-key="ff" data-and-repeat="1" aria-label="Forward" title="Forward">
+          <svg width="17" height="17" viewBox="0 0 24 24" class="filled"><path d="M3 6l9 6-9 6zm9 0l9 6-9 6z"/></svg>
+        </button>
+        <button class="dock-btn" data-and-key="next" aria-label="Next" title="Next">
+          <svg width="16" height="16" viewBox="0 0 24 24" class="filled"><path d="M15.5 5H18v14h-2.5zM5.5 5l9.5 7-9.5 7z"/></svg>
+        </button>
+      </div>
+
+      <div class="ctl-card">
+        <div class="ctl-head">
+          <span class="ctl-head-left">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Audio Volume</span>
+          </span>
+          <span class="ctl-val" id="andVolVal">--</span>
+        </div>
+        <div class="ctl-row">
+          <button class="ctl-step" id="andVolDown" aria-label="Volume down">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+          </button>
+          <input type="range" class="ctl-slider" id="andVolSlider" min="0" max="16" value="0" aria-label="Audio Volume">
+          <button class="ctl-step" id="andVolUp" aria-label="Volume up">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="ctl-pill" id="andMuteBtn" type="button">Mute</button>
+        </div>
+      </div>
+
+      <div class="ctl-card">
+        <div class="ctl-head">
+          <span class="ctl-head-left">
+            <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Brightness</span>
+          </span>
+          <span class="ctl-val" id="andBriVal">--</span>
+        </div>
+        <div class="ctl-row">
+          <button class="ctl-step" id="andBriDown" aria-label="Decrease brightness">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+          </button>
+          <input type="range" class="ctl-slider bri" id="andBriSlider" min="1" max="255" value="128" aria-label="Brightness">
+          <button class="ctl-step" id="andBriUp" aria-label="Increase brightness">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="ctl-pill" id="andAutoBriBtn" type="button">Auto</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn" data-and-key="back">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back</span>
+        </button>
+        <button class="nav-btn" data-and-key="home">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-and-key="menu">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Menu</span>
+        </button>
+        <button class="nav-btn" data-and-key="search">
+          <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Find</span>
+        </button>
+      </div>
+
+      <div class="tile-grid" id="andAppGrid"></div>
+
+      <div class="capsule">
+        <input id="andTypeInput" type="text" placeholder="Type on device…" enterkeyhint="send" autocomplete="off">
+        <button class="send-btn enter-btn" id="andTypeEnterBtn" title="Send with Enter">↵</button>
+        <button class="send-btn" id="andTypeSendBtn" aria-label="Send text">
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
+        </button>
+      </div>
+    </div><!-- /androidControls -->
 
     <div class="earbuds-wrap" id="earbudsWrap">
       <button class="earbuds-btn" id="earbudsBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
@@ -1152,6 +1599,7 @@
       </div>
     </div>
 
+    <div id="firetvExtras" class="pane">
     <div class="tile-grid">
       <button class="tile" data-app="prime">
         <svg width="15" height="15" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M17 9.5h4M3 14.5h4M17 14.5h4"/></svg>
@@ -1233,6 +1681,7 @@
         <button class="sec-btn" id="setHostBtn">Change Host</button>
       </div>
     </div>
+    </div><!-- /firetvExtras -->
   </section>
 
   <!-- AC PANE -->
@@ -1393,10 +1842,46 @@
   const H_SWINGS = ['default', 'full', 'left', 'center', 'right'];
   const H_LABELS = { default: 'Auto', full: 'Sweep', left: 'Left', center: 'Center', right: 'Right' };
 
+  const DEVICE_META = {
+    firetv: { label: 'Fire TV 4K Max', tab: 'TV', icon: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>' },
+    nothing: { label: 'Nothing Phone', tab: 'Phone', icon: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/>' },
+    carlink: { label: 'Carlinkit', tab: 'Car', icon: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M5 12h14"/>' }
+  };
+
+  const DEVICE_APPS = {
+    nothing: [
+      { id: 'pulse', label: 'Pulse', icon: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
+      { id: 'youtube', label: 'YouTube', icon: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3z"/>' },
+      { id: 'stremio', label: 'Stremio', icon: '<path d="M7 4v16l13-8z"/>', filled: true },
+      { id: 'newpipe', label: 'NewPipe', icon: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>' },
+      { id: 'chrome', label: 'Chrome', icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.9 13.8 4.7 6.5M15.1 13.8l-4.2 7.3"/>' },
+      { id: 'edge', label: 'Edge', icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>' },
+      { id: 'settings', label: 'Settings', icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>' }
+    ],
+    carlink: [
+      { id: 'pulse', label: 'Pulse', icon: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
+      { id: 'ytmusic', label: 'YT Music', icon: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>' },
+      { id: 'spotify', label: 'Spotify', icon: '<circle cx="12" cy="12" r="9"/><path d="M8 10c3-1 6-1 8.5.5M8.5 13c2.5-.8 5-.7 7 .5M9 15.8c2-.6 4-.5 5.5.4"/>' },
+      { id: 'youtube', label: 'YouTube', icon: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3z"/>' },
+      { id: 'stremio', label: 'Stremio', icon: '<path d="M7 4v16l13-8z"/>', filled: true },
+      { id: 'vlc', label: 'VLC', icon: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>' },
+      { id: 'waze', label: 'Waze', icon: '<path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/>' },
+      { id: 'settings', label: 'Settings', icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>' }
+    ]
+  };
+
   let activeTab = localStorage.getItem('remoteTab') === 'ac' ? 'ac' : 'tv';
+  let activeDevice = ['firetv', 'nothing', 'carlink'].includes(localStorage.getItem('controlDevice'))
+    ? localStorage.getItem('controlDevice')
+    : 'firetv';
   let showAcSetup = false;
   let earbudsPending = false;
-  let state = { firetv: {}, tcl: { bridge: {} }, ac: {}, earbuds: { active: 'none', name: 'WHITE NEW', targets: {} }, agent: { status: 'idle' } };
+  let renderedAppDevice = '';
+  let volDragUntil = 0;
+  let briDragUntil = 0;
+  let volDebounce = null;
+  let briDebounce = null;
+  let state = { firetv: {}, tcl: { bridge: {} }, devices: {}, ac: {}, earbuds: { active: 'none', name: 'WHITE NEW', targets: {} }, agent: { status: 'idle' } };
   let pollTimer = null;
   let agentTimer = null;
   let toastTimer = null;
@@ -1479,14 +1964,105 @@
     return 'default';
   }
 
+  function closeDeviceMenu() {
+    $('deviceWrap').classList.remove('open');
+    $('deviceMenu').classList.add('hidden');
+    $('deviceBtn').setAttribute('aria-expanded', 'false');
+  }
+
+  function setDevice(dev) {
+    if (!DEVICE_META[dev]) return;
+    activeDevice = dev;
+    localStorage.setItem('controlDevice', dev);
+    closeDeviceMenu();
+    if (activeTab === 'ac') {
+      activeTab = 'tv';
+      localStorage.setItem('remoteTab', 'tv');
+      $('tabTv').classList.add('active');
+      $('tabAc').classList.remove('active');
+      $('tabTv').setAttribute('aria-selected', 'true');
+      $('tabAc').setAttribute('aria-selected', 'false');
+      $('tvPane').classList.remove('hidden');
+      $('acPane').classList.add('hidden');
+    }
+    volDragUntil = 0;
+    briDragUntil = 0;
+    render();
+    pollState(true);
+  }
+
+  function renderAndroidAppGrid(dev) {
+    if (renderedAppDevice === dev) return;
+    renderedAppDevice = dev;
+    const apps = DEVICE_APPS[dev] || [];
+    const grid = $('andAppGrid');
+    grid.innerHTML = apps.map(a =>
+      `<button class="tile" data-and-app="${a.id}">
+        <svg width="15" height="15" viewBox="0 0 24 24"${a.filled ? ' class="filled"' : ''}>${a.icon}</svg>
+        <span>${esc(a.label)}</span>
+      </button>`
+    ).join('');
+    grid.querySelectorAll('[data-and-app]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        haptic();
+        const res = await post('/api/device/app', { device: activeDevice, app: btn.dataset.andApp });
+        if (!res.ok) toast(res.detail || 'Launch failed');
+      });
+    });
+  }
+
+  function setSliderVisual(el, val, min, max) {
+    const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+    el.style.setProperty('--pct', pct + '%');
+  }
+
   function render() {
     const ftv = state.firetv || {};
     const tcl = state.tcl || {};
     const ac = state.ac || {};
+    const ctrlDevs = state.devices || {};
     const bridge = tcl.bridge || {};
     const mode = ac.mode || 'cool';
     const acColor = AC_COLORS[mode] || '#38bdf8';
     document.documentElement.style.setProperty('--ac', acColor);
+
+    const meta = DEVICE_META[activeDevice] || DEVICE_META.firetv;
+    $('tabTvLabel').textContent = meta.tab;
+    $('tabTvIcon').innerHTML = meta.icon;
+
+    // Show/hide device controls inside controller pane
+    const isAndroid = activeDevice === 'nothing' || activeDevice === 'carlink';
+    $('firetvControls').classList.toggle('hidden', isAndroid);
+    $('firetvExtras').classList.toggle('hidden', isAndroid);
+    $('androidControls').classList.toggle('hidden', !isAndroid);
+
+    // Device dropdown bar state
+    if (activeTab === 'ac') closeDeviceMenu();
+    $('deviceBtnIcon').innerHTML = meta.icon;
+    const curDevObj = isAndroid ? (ctrlDevs[activeDevice] || {}) : null;
+    $('deviceBtnName').textContent = isAndroid ? (curDevObj.name || meta.label) : (ftv.name || 'Fire TV 4K Max');
+    const curDevOnline = isAndroid ? !!curDevObj.connected : !!ftv.connected;
+    $('deviceBtnDot').className = 'earbuds-dot ' + (curDevOnline ? 'on' : (isAndroid ? 'off' : (tcl.connected ? 'ready' : 'off')));
+
+    // Update dropdown items live summaries
+    const ftvSub = ftv.connected ? (tcl.onFireTv ? 'TV · HDMI 1' : (typeof tcl.volume === 'number' ? `TV · Vol ${tcl.volume}` : 'Connected')) : (ftv.detail || 'Offline');
+    $('devSub-firetv').textContent = ftvSub;
+    $('devDot-firetv').className = 'earbuds-dot ' + (ftv.connected ? 'on' : (tcl.connected ? 'ready' : 'off'));
+    ['nothing', 'carlink'].forEach(id => {
+      const d = ctrlDevs[id] || {};
+      const parts = [d.subtitle || id];
+      if (d.connected) {
+        if (typeof d.volume === 'number') parts.push(`Vol ${d.volume}`);
+        if (typeof d.brightnessPercent === 'number') parts.push(`Bri ${d.brightnessPercent}%`);
+      } else {
+        parts.push(d.detail || d.address || 'Offline');
+      }
+      $('devSub-' + id).textContent = parts.join(' · ');
+      $('devDot-' + id).className = 'earbuds-dot ' + (d.connected ? 'on' : (d.detail === 'Offline' ? 'off' : 'ready'));
+    });
+    document.querySelectorAll('[data-device]').forEach(opt => {
+      opt.classList.toggle('selected', opt.dataset.device === activeDevice);
+    });
 
     // AC Tab label + dot
     if (ac.paired && ac.connected && ac.power) {
@@ -1500,7 +2076,7 @@
     // Header
     const dot = $('statusDot');
     dot.className = 'status-dot';
-    if (activeTab === 'tv') {
+    if (activeTab === 'tv' && !isAndroid) {
       $('headerTitle').textContent = ftv.name || 'Fire TV 4K Max';
       const detail = tcl.detail || '';
       let sub = '';
@@ -1519,6 +2095,66 @@
       dot.classList.add(ftv.connected ? 'ok' : (tcl.connected ? 'warn' : 'err'));
       $('headerBtnIcon').innerHTML = '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>';
       $('headerBtn').title = 'Reconnect';
+    } else if (activeTab === 'tv' && isAndroid) {
+      const d = ctrlDevs[activeDevice] || {};
+      $('headerTitle').textContent = d.name || meta.label;
+      const subParts = [];
+      if (d.subtitle) subParts.push(d.subtitle);
+      if (d.connected) subParts.push(d.screenOn === false ? 'Screen off' : 'Connected');
+      else subParts.push(d.detail || 'Offline');
+      $('headerSubtitle').textContent = subParts.join(' · ');
+
+      const bParts = [];
+      if (d.muted) bParts.push('Muted');
+      else if (typeof d.volume === 'number') bParts.push(`Vol ${d.volume}`);
+      if (typeof d.brightnessPercent === 'number') bParts.push(`${d.brightnessPercent}%`);
+      $('headerBadge').textContent = bParts.length ? bParts.join(' · ') : (d.connected ? 'Connected' : 'Offline');
+      dot.classList.add(d.connected ? 'ok' : 'err');
+      $('headerBtnIcon').innerHTML = '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>';
+      $('headerBtn').title = 'Reconnect';
+
+      // Render Android hero + sliders + apps
+      const heroIco = $('andHeroIco');
+      heroIco.classList.toggle('playing', !!d.isPlaying);
+      if (d.nowPlaying) {
+        $('andHeroTitle').textContent = d.nowPlaying;
+        $('andHeroSub').textContent = d.isPlaying ? 'Playing' : 'Paused';
+      } else {
+        $('andHeroTitle').textContent = d.name || meta.label;
+        $('andHeroSub').textContent = d.connected
+          ? (d.screenOn === false ? 'Screen off · Ready' : `Ready · ${d.address || ''}`)
+          : (d.detail || 'Offline — check Tailscale');
+      }
+      $('andTypeInput').placeholder = `Type on ${d.name || meta.label}…`;
+
+      const vmax = typeof d.volumeMax === 'number' && d.volumeMax > 0 ? d.volumeMax : (activeDevice === 'carlink' ? 15 : 16);
+      const vSlider = $('andVolSlider');
+      vSlider.max = String(vmax);
+      if (Date.now() > volDragUntil && typeof d.volume === 'number') {
+        vSlider.value = String(d.volume);
+        setSliderVisual(vSlider, d.volume, 0, vmax);
+        $('andVolVal').textContent = d.muted ? `Muted (${d.volume}/${vmax})` : `${d.volume} / ${vmax}`;
+      } else if (Date.now() > volDragUntil) {
+        $('andVolVal').textContent = d.muted ? 'Muted' : `-- / ${vmax}`;
+        setSliderVisual(vSlider, 0, 0, vmax);
+      }
+      $('andMuteBtn').classList.toggle('active', !!d.muted);
+      $('andMuteBtn').textContent = d.muted ? 'Muted' : 'Mute';
+
+      const bSlider = $('andBriSlider');
+      if (Date.now() > briDragUntil && typeof d.brightness === 'number') {
+        const bVal = Math.max(1, Math.min(255, d.brightness));
+        const pct = Math.round((bVal * 100) / 255);
+        bSlider.value = String(bVal);
+        setSliderVisual(bSlider, bVal, 1, 255);
+        $('andBriVal').textContent = d.brightnessAuto ? `Auto · ${pct}%` : `${pct}%`;
+      } else if (Date.now() > briDragUntil) {
+        $('andBriVal').textContent = d.brightnessAuto ? 'Auto' : '--';
+        setSliderVisual(bSlider, 1, 1, 255);
+      }
+      $('andAutoBriBtn').classList.toggle('active', !!d.brightnessAuto);
+
+      renderAndroidAppGrid(activeDevice);
     } else {
       $('headerTitle').textContent = ac.name || 'Living Room AC';
       $('headerSubtitle').textContent = !ac.paired ? 'Setup needed' : (!ac.connected ? (ac.detail || 'Offline') : '');
@@ -1702,7 +2338,7 @@
   }
 
   async function pollState(forceRefresh = false) {
-    const q = `tab=${activeTab}${forceRefresh ? '&refresh=1' : ''}`;
+    const q = `tab=${activeTab}&device=${encodeURIComponent(activeDevice)}${forceRefresh ? '&refresh=1' : ''}`;
     const data = await api(`/api/state?${q}`);
     if (data && data.ok) {
       state = data;
@@ -1878,10 +2514,154 @@
   $('ytSendBtn').addEventListener('click', sendYt);
   $('ytInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendYt(); } });
 
+  // Control device dropdown
+  $('deviceBtn').addEventListener('click', async e => {
+    e.stopPropagation();
+    if (activeTab === 'ac') return;
+    haptic();
+    closeEarbudsMenu();
+    const wrap = $('deviceWrap');
+    const menu = $('deviceMenu');
+    const willOpen = menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !willOpen);
+    wrap.classList.toggle('open', willOpen);
+    $('deviceBtn').setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) {
+      const data = await api('/api/devices?refresh=1');
+      if (data && data.devices) {
+        state.devices = data.devices;
+        render();
+      }
+    }
+  });
+  document.querySelectorAll('[data-device]').forEach(opt => {
+    opt.addEventListener('click', e => {
+      e.stopPropagation();
+      haptic();
+      setDevice(opt.dataset.device);
+    });
+  });
+
+  // Android device controls (Nothing Phone & Carlinkit)
+  async function sendAndroidKey(key, isLong = false) {
+    haptic();
+    const res = await post('/api/device/key', { device: activeDevice, key, long: isLong });
+    if (res && res.device) {
+      state.devices = { ...(state.devices || {}), [activeDevice]: res.device };
+      render();
+    } else if (res && !res.ok && res.error) {
+      toast(res.error);
+    }
+    if (['play', 'next', 'prev', 'wake', 'sleep'].includes(key)) {
+      setTimeout(() => pollState(false), 600);
+    }
+  }
+  document.querySelectorAll('[data-and-key]').forEach(btn => {
+    const key = btn.dataset.andKey;
+    if (btn.dataset.andRepeat === '1') bindHoldButton(btn, () => sendAndroidKey(key));
+    else btn.addEventListener('click', () => sendAndroidKey(key));
+  });
+
+  async function setAndroidVolume(val) {
+    const res = await post('/api/device/volume', { device: activeDevice, value: val });
+    if (res && res.device) {
+      state.devices = { ...(state.devices || {}), [activeDevice]: res.device };
+      if (Date.now() > volDragUntil) render();
+    } else if (res && !res.ok && res.error) toast(res.error);
+  }
+  async function stepAndroidVolume(direction) {
+    haptic();
+    const res = await post('/api/device/volume', { device: activeDevice, direction });
+    if (res && res.device) {
+      state.devices = { ...(state.devices || {}), [activeDevice]: res.device };
+      render();
+    } else if (res && !res.ok && res.error) toast(res.error);
+  }
+  $('andVolSlider').addEventListener('input', e => {
+    const val = parseInt(e.target.value, 10);
+    const max = parseInt(e.target.max, 10) || 16;
+    volDragUntil = Date.now() + 1800;
+    setSliderVisual(e.target, val, 0, max);
+    $('andVolVal').textContent = `${val} / ${max}`;
+    clearTimeout(volDebounce);
+    volDebounce = setTimeout(() => setAndroidVolume(val), 120);
+  });
+  $('andVolSlider').addEventListener('change', e => {
+    clearTimeout(volDebounce);
+    volDragUntil = Date.now() + 800;
+    setAndroidVolume(parseInt(e.target.value, 10));
+  });
+  bindHoldButton($('andVolDown'), () => stepAndroidVolume('down'));
+  bindHoldButton($('andVolUp'), () => stepAndroidVolume('up'));
+  $('andMuteBtn').addEventListener('click', () => stepAndroidVolume('mute'));
+
+  async function setAndroidBrightness(payload) {
+    const res = await post('/api/device/brightness', { device: activeDevice, ...payload });
+    if (res && res.device) {
+      state.devices = { ...(state.devices || {}), [activeDevice]: res.device };
+      if (Date.now() > briDragUntil) render();
+    } else if (res && !res.ok && res.error) toast(res.error);
+  }
+  $('andBriSlider').addEventListener('input', e => {
+    const val = parseInt(e.target.value, 10);
+    briDragUntil = Date.now() + 1800;
+    setSliderVisual(e.target, val, 1, 255);
+    $('andBriVal').textContent = `${Math.round((val * 100) / 255)}%`;
+    clearTimeout(briDebounce);
+    briDebounce = setTimeout(() => setAndroidBrightness({ value: val }), 130);
+  });
+  $('andBriSlider').addEventListener('change', e => {
+    clearTimeout(briDebounce);
+    briDragUntil = Date.now() + 800;
+    setAndroidBrightness({ value: parseInt(e.target.value, 10) });
+  });
+  bindHoldButton($('andBriDown'), () => {
+    const d = (state.devices || {})[activeDevice] || {};
+    const cur = typeof d.brightness === 'number' ? d.brightness : parseInt($('andBriSlider').value, 10);
+    const next = Math.max(1, cur - 20);
+    d.brightness = next;
+    d.brightnessAuto = false;
+    $('andBriSlider').value = String(next);
+    setSliderVisual($('andBriSlider'), next, 1, 255);
+    $('andBriVal').textContent = `${Math.round((next * 100) / 255)}%`;
+    setAndroidBrightness({ value: next });
+  });
+  bindHoldButton($('andBriUp'), () => {
+    const d = (state.devices || {})[activeDevice] || {};
+    const cur = typeof d.brightness === 'number' ? d.brightness : parseInt($('andBriSlider').value, 10);
+    const next = Math.min(255, cur + 20);
+    d.brightness = next;
+    d.brightnessAuto = false;
+    $('andBriSlider').value = String(next);
+    setSliderVisual($('andBriSlider'), next, 1, 255);
+    $('andBriVal').textContent = `${Math.round((next * 100) / 255)}%`;
+    setAndroidBrightness({ value: next });
+  });
+  $('andAutoBriBtn').addEventListener('click', () => {
+    haptic();
+    const d = (state.devices || {})[activeDevice] || {};
+    setAndroidBrightness({ auto: !d.brightnessAuto });
+  });
+
+  async function sendAndroidText(submit) {
+    const val = $('andTypeInput').value.trim();
+    if (!val) return;
+    haptic();
+    $('andTypeInput').value = '';
+    const res = await post('/api/device/type', { device: activeDevice, text: val, submit });
+    toast(res.ok ? (submit ? 'Sent + Enter' : 'Sent') : (res.detail || 'Send failed'));
+  }
+  $('andTypeSendBtn').addEventListener('click', () => sendAndroidText(false));
+  $('andTypeEnterBtn').addEventListener('click', () => sendAndroidText(true));
+  $('andTypeInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); sendAndroidText(false); }
+  });
+
   // Earbuds dropdown
   $('earbudsBtn').addEventListener('click', async e => {
     e.stopPropagation();
     haptic();
+    closeDeviceMenu();
     const wrap = $('earbudsWrap');
     const menu = $('earbudsMenu');
     const willOpen = menu.classList.contains('hidden');
@@ -1915,6 +2695,7 @@
   });
   document.addEventListener('click', e => {
     if (!$('earbudsWrap').contains(e.target)) closeEarbudsMenu();
+    if (!$('deviceWrap').contains(e.target)) closeDeviceMenu();
   });
 
   // Extras drawer
@@ -2065,8 +2846,13 @@
 
   // Keyboard shortcuts when testing on desktop
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeEarbudsMenu();
+    if (e.key === 'Escape') { closeEarbudsMenu(); closeDeviceMenu(); }
     if (e.target.tagName === 'INPUT' || activeTab !== 'tv') return;
+    if (activeDevice === 'nothing' || activeDevice === 'carlink') {
+      const amap = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'prev', ArrowRight:'next', Enter:'select', Escape:'back', ' ':'play', '+':'volup', '=':'volup', '-':'voldown' };
+      if (amap[e.key]) { e.preventDefault(); sendAndroidKey(amap[e.key]); }
+      return;
+    }
     const map = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right', Enter:'select', Escape:'back', ' ':'play', '+':'volup', '=':'volup', '-':'voldown' };
     if (map[e.key]) { e.preventDefault(); sendKey(map[e.key]); }
   });
