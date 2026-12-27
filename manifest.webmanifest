@@ -1,0 +1,19 @@
+﻿{
+  "name": "Home Remote",
+  "short_name": "TV Remote",
+  "description": "Fire TV, TCL TV, Soundbar, Gree AC, and T3 Helium High remote",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0f12",
+  "theme_color": "#0e0f12",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
