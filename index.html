@@ -1137,6 +1137,12 @@
           <span class="earbuds-dot" id="ebDot-nothing"></span>
           <svg class="earbuds-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
         </button>
+        <button class="earbuds-opt" type="button" data-earbuds-target="iphone">
+          <svg width="14" height="14" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M12 18h.01"/></svg>
+          <span class="earbuds-opt-main"><span class="earbuds-opt-lbl">iPhone</span><span class="earbuds-opt-sub" id="ebSub-iphone">1-tap push ready</span></span>
+          <span class="earbuds-dot" id="ebDot-iphone"></span>
+          <svg class="earbuds-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
         <button class="earbuds-opt" type="button" data-earbuds-target="off">
           <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m4.93 4.93 14.14 14.14"/></svg>
           <span class="earbuds-opt-main"><span class="earbuds-opt-lbl">Disconnect</span><span class="earbuds-opt-sub">Disconnect from all devices</span></span>
@@ -1608,7 +1614,7 @@
     renderAgent(state.agent || { status: 'idle' });
   }
 
-  const EB_LABELS = { none: 'Off', off: 'Off', desktop: 'Desktop', macbook: 'MacBook', tv: 'TV', nothing: 'Nothing' };
+  const EB_LABELS = { none: 'Off', off: 'Off', desktop: 'Desktop', macbook: 'MacBook', tv: 'TV', nothing: 'Nothing', iphone: 'iPhone' };
 
   function renderEarbuds(eb) {
     const active = eb.active || 'none';
@@ -1625,7 +1631,7 @@
     dot.className = 'earbuds-dot ' + (isOn ? 'on' : 'ready');
 
     const targets = eb.targets || {};
-    ['desktop', 'macbook', 'tv', 'nothing'].forEach(k => {
+    ['desktop', 'macbook', 'tv', 'nothing', 'iphone'].forEach(k => {
       const t = targets[k] || {};
       const sub = $('ebSub-' + k);
       const td = $('ebDot-' + k);
@@ -1903,7 +1909,7 @@
       earbudsPending = false;
       if (res && res.earbuds) state.earbuds = res.earbuds;
       renderEarbuds(state.earbuds || {});
-      if (res && res.ok) toast(target === 'off' ? 'Earbuds disconnected' : `Connected to ${EB_LABELS[target] || target}`);
+      if (res && res.ok) toast(target === 'off' ? 'Earbuds disconnected' : (res.message && res.message.includes('iPhone') ? res.message : `Connected to ${EB_LABELS[target] || target}`));
       else toast((res && (res.message || res.error)) || 'Switch failed');
     });
   });
