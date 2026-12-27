@@ -431,6 +431,155 @@
   }
   .sec-btn:active, .sec-btn.pressed { background: var(--surface-hi); transform: scale(0.96); }
 
+  /* Earbuds target dropdown */
+  .earbuds-wrap {
+    position: relative;
+    margin-top: -4px;
+  }
+  .earbuds-btn {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: background 110ms var(--ease), border-color 110ms var(--ease), transform 95ms var(--ease);
+  }
+  .earbuds-btn:active { background: var(--surface-hi); transform: scale(0.985); }
+  .earbuds-btn.active {
+    border-color: rgba(52, 211, 153, 0.38);
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.11) 0%, rgba(255, 255, 255, 0.045) 100%);
+  }
+  .earbuds-btn.busy {
+    border-color: rgba(129, 145, 250, 0.45);
+  }
+  .earbuds-ico {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .earbuds-btn.active .earbuds-ico {
+    background: rgba(52, 211, 153, 0.18);
+    color: var(--ok);
+  }
+  .earbuds-name {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .earbuds-spacer { flex: 1; }
+  .earbuds-target-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .earbuds-btn.active .earbuds-target-pill {
+    color: var(--ok);
+    border-color: rgba(52, 211, 153, 0.25);
+    background: rgba(52, 211, 153, 0.1);
+  }
+  .earbuds-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dim);
+    flex-shrink: 0;
+  }
+  .earbuds-dot.on { background: var(--ok); box-shadow: 0 0 6px rgba(52, 211, 153, 0.55); }
+  .earbuds-dot.ready { background: var(--muted); }
+  .earbuds-dot.off { background: var(--err); opacity: 0.7; }
+  .earbuds-chev {
+    color: var(--dim);
+    transition: transform 160ms var(--ease);
+  }
+  .earbuds-wrap.open .earbuds-chev { transform: rotate(180deg); }
+  .earbuds-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 40;
+    padding: 5px;
+    border-radius: 14px;
+    background: rgba(24, 26, 31, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .earbuds-opt {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    color: var(--ink);
+    transition: background 95ms var(--ease);
+  }
+  .earbuds-opt:hover, .earbuds-opt:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .earbuds-opt.selected {
+    background: rgba(52, 211, 153, 0.12);
+  }
+  .earbuds-opt-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .earbuds-opt-lbl {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .earbuds-opt-sub {
+    font-size: 10px;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .earbuds-check {
+    color: var(--ok);
+    opacity: 0;
+  }
+  .earbuds-opt.selected .earbuds-check { opacity: 1; }
+  .earbuds-spin {
+    width: 11px;
+    height: 11px;
+    border: 1.7px solid rgba(129, 145, 250, 0.3);
+    border-top-color: var(--agent);
+    border-radius: 50%;
+    animation: spin 750ms linear infinite;
+    flex-shrink: 0;
+  }
+
   /* 2x4 Grid (Apps & AC Features) */
   .tile-grid {
     display: grid;
@@ -949,6 +1098,54 @@
       <button class="sec-btn" data-action="tvhome">TV Home</button>
     </div>
 
+    <div class="earbuds-wrap" id="earbudsWrap">
+      <button class="earbuds-btn" id="earbudsBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="earbuds-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <span class="earbuds-name" id="earbudsName">WHITE NEW</span>
+        <span class="earbuds-spacer"></span>
+        <span class="earbuds-target-pill">
+          <span class="earbuds-spin hidden" id="earbudsSpin"></span>
+          <span class="earbuds-dot" id="earbudsDot"></span>
+          <span id="earbudsLabel">Off</span>
+        </span>
+        <svg class="earbuds-chev" width="13" height="13" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="earbuds-menu hidden" id="earbudsMenu" role="listbox" aria-label="Connect earbuds to">
+        <button class="earbuds-opt" type="button" data-earbuds-target="desktop">
+          <svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span class="earbuds-opt-main"><span class="earbuds-opt-lbl">Desktop</span><span class="earbuds-opt-sub" id="ebSub-desktop">Checking…</span></span>
+          <span class="earbuds-dot" id="ebDot-desktop"></span>
+          <svg class="earbuds-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+        <button class="earbuds-opt" type="button" data-earbuds-target="macbook">
+          <svg width="14" height="14" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10H3V6a1 1 0 0 1 1-1z"/><path d="M2 18h20"/></svg>
+          <span class="earbuds-opt-main"><span class="earbuds-opt-lbl">MacBook</span><span class="earbuds-opt-sub" id="ebSub-macbook">Checking…</span></span>
+          <span class="earbuds-dot" id="ebDot-macbook"></span>
+          <svg class="earbuds-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+        <button class="earbuds-opt" type="button" data-earbuds-target="tv">
+          <svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg>
+          <span class="earbuds-opt-main"><span class="earbuds-opt-lbl">TV</span><span class="earbuds-opt-sub" id="ebSub-tv">Checking…</span></span>
+          <span class="earbuds-dot" id="ebDot-tv"></span>
+          <svg class="earbuds-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+        <button class="earbuds-opt" type="button" data-earbuds-target="nothing">
+          <svg width="14" height="14" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          <span class="earbuds-opt-main"><span class="earbuds-opt-lbl">Nothing Phone</span><span class="earbuds-opt-sub" id="ebSub-nothing">Checking…</span></span>
+          <span class="earbuds-dot" id="ebDot-nothing"></span>
+          <svg class="earbuds-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+        <button class="earbuds-opt" type="button" data-earbuds-target="off">
+          <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m4.93 4.93 14.14 14.14"/></svg>
+          <span class="earbuds-opt-main"><span class="earbuds-opt-lbl">Disconnect</span><span class="earbuds-opt-sub">Disconnect from all devices</span></span>
+          <span class="earbuds-dot" id="ebDot-off"></span>
+          <svg class="earbuds-check" width="13" height="13" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+        </button>
+      </div>
+    </div>
+
     <div class="tile-grid">
       <button class="tile" data-app="prime">
         <svg width="15" height="15" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M17 9.5h4M3 14.5h4M17 14.5h4"/></svg>
@@ -1192,7 +1389,8 @@
 
   let activeTab = localStorage.getItem('remoteTab') === 'ac' ? 'ac' : 'tv';
   let showAcSetup = false;
-  let state = { firetv: {}, tcl: { bridge: {} }, ac: {}, agent: { status: 'idle' } };
+  let earbudsPending = false;
+  let state = { firetv: {}, tcl: { bridge: {} }, ac: {}, earbuds: { active: 'none', name: 'WHITE NEW', targets: {} }, agent: { status: 'idle' } };
   let pollTimer = null;
   let agentTimer = null;
   let toastTimer = null;
@@ -1406,7 +1604,48 @@
     });
 
     // Agent banner
+    renderEarbuds(state.earbuds || { active: 'none', name: 'WHITE NEW', targets: {} });
     renderAgent(state.agent || { status: 'idle' });
+  }
+
+  const EB_LABELS = { none: 'Off', off: 'Off', desktop: 'Desktop', macbook: 'MacBook', tv: 'TV', nothing: 'Nothing' };
+
+  function renderEarbuds(eb) {
+    const active = eb.active || 'none';
+    const busy = earbudsPending || !!eb.busy;
+    const isOn = active !== 'none' && active !== 'off';
+    const btn = $('earbudsBtn');
+    btn.classList.toggle('active', isOn);
+    btn.classList.toggle('busy', busy);
+    $('earbudsName').textContent = eb.name || 'WHITE NEW';
+    $('earbudsLabel').textContent = busy ? 'Switching…' : (EB_LABELS[active] || 'Off');
+    $('earbudsSpin').classList.toggle('hidden', !busy);
+    const dot = $('earbudsDot');
+    dot.classList.toggle('hidden', busy);
+    dot.className = 'earbuds-dot ' + (isOn ? 'on' : 'ready');
+
+    const targets = eb.targets || {};
+    ['desktop', 'macbook', 'tv', 'nothing'].forEach(k => {
+      const t = targets[k] || {};
+      const sub = $('ebSub-' + k);
+      const td = $('ebDot-' + k);
+      if (sub) sub.textContent = t.detail || (t.connected ? 'Connected' : (t.reachable === false ? 'Offline' : 'Ready'));
+      if (td) td.className = 'earbuds-dot ' + (t.connected ? 'on' : (t.reachable === false ? 'off' : 'ready'));
+    });
+    const offDot = $('ebDot-off');
+    if (offDot) offDot.className = 'earbuds-dot ' + (isOn ? 'ready' : '');
+
+    document.querySelectorAll('[data-earbuds-target]').forEach(opt => {
+      const t = opt.dataset.earbudsTarget;
+      const sel = (t === 'off' && !isOn) || t === active;
+      opt.classList.toggle('selected', sel);
+    });
+  }
+
+  function closeEarbudsMenu() {
+    $('earbudsWrap').classList.remove('open');
+    $('earbudsMenu').classList.add('hidden');
+    $('earbudsBtn').setAttribute('aria-expanded', 'false');
   }
 
   function esc(s) {
@@ -1633,6 +1872,45 @@
   $('ytSendBtn').addEventListener('click', sendYt);
   $('ytInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendYt(); } });
 
+  // Earbuds dropdown
+  $('earbudsBtn').addEventListener('click', async e => {
+    e.stopPropagation();
+    haptic();
+    const wrap = $('earbudsWrap');
+    const menu = $('earbudsMenu');
+    const willOpen = menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !willOpen);
+    wrap.classList.toggle('open', willOpen);
+    $('earbudsBtn').setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) {
+      const data = await api('/api/earbuds?refresh=1');
+      if (data && data.earbuds) {
+        state.earbuds = data.earbuds;
+        renderEarbuds(data.earbuds);
+      }
+    }
+  });
+  document.querySelectorAll('[data-earbuds-target]').forEach(opt => {
+    opt.addEventListener('click', async e => {
+      e.stopPropagation();
+      const target = opt.dataset.earbudsTarget;
+      haptic();
+      closeEarbudsMenu();
+      earbudsPending = true;
+      renderEarbuds(state.earbuds || {});
+      toast(target === 'off' ? 'Disconnecting earbuds…' : `Connecting to ${EB_LABELS[target] || target}…`);
+      const res = await post('/api/earbuds', { target });
+      earbudsPending = false;
+      if (res && res.earbuds) state.earbuds = res.earbuds;
+      renderEarbuds(state.earbuds || {});
+      if (res && res.ok) toast(target === 'off' ? 'Earbuds disconnected' : `Connected to ${EB_LABELS[target] || target}`);
+      else toast((res && (res.message || res.error)) || 'Switch failed');
+    });
+  });
+  document.addEventListener('click', e => {
+    if (!$('earbudsWrap').contains(e.target)) closeEarbudsMenu();
+  });
+
   // Extras drawer
   $('extrasToggle').addEventListener('click', () => {
     const body = $('extrasBody');
@@ -1781,6 +2059,7 @@
 
   // Keyboard shortcuts when testing on desktop
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeEarbudsMenu();
     if (e.target.tagName === 'INPUT' || activeTab !== 'tv') return;
     const map = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right', Enter:'select', Escape:'back', ' ':'play', '+':'volup', '=':'volup', '-':'voldown' };
     if (map[e.key]) { e.preventDefault(); sendKey(map[e.key]); }
